@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animal Star Farm</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#0a3d91,#1e90ff);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    color:white;
+}
+
+/* container */
+.container{
+    margin-top:120px;
+    margin-bottom:120px;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px);
+    padding:40px;
+    border-radius:15px;
+    text-align:center;
+    width:90%;
+    max-width:500px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+h1{
+    margin-bottom:20px;
+}
+
+p{
+    font-size:18px;
+    line-height:1.7;
+}
+
+button{
+    margin-top:25px;
+    padding:15px 30px;
+    font-size:18px;
+    border:none;
+    border-radius:10px;
+    background:#ffd700;
+    color:#000;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.08);
+    background:#ffea00;
+}
+
+/* floating stars */
+.star{
+    position:fixed;
+    font-size:20px;
+    animation: floatStar linear infinite;
+}
+
+@keyframes floatStar{
+    from{
+        transform: translateY(100vh);
+        opacity:1;
+    }
+    to{
+        transform: translateY(-10vh);
+        opacity:0;
+    }
+}
+
+/* demon animation */
+.demon{
+    font-size:28px;
+    animation: demonMove 2s infinite alternate;
+}
+
+@keyframes demonMove{
+    from{transform:translateX(-10px);}
+    to{transform:translateX(10px);}
+}
+
+/* elephant animation */
+.elephant{
+    font-size:60px;
+    margin-top:30px;
+    animation: elephantBounce 1.5s infinite;
+}
+
+@keyframes elephantBounce{
+    0%{transform:translateY(0)}
+    50%{transform:translateY(-8px)}
+    100%{transform:translateY(0)}
+}
+
+/* star balance display */
+.balanceBox{
+    margin-top:10px;
+    font-size:22px;
+    font-weight:bold;
+    background:rgba(0,0,0,0.3);
+    padding:10px;
+    border-radius:8px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- floating stars -->
+<div class="star" style="left:10%;animation-duration:8s;">⭐</div>
+<div class="star" style="left:30%;animation-duration:6s;">⭐</div>
+<div class="star" style="left:50%;animation-duration:10s;">⭐</div>
+<div class="star" style="left:70%;animation-duration:7s;">⭐</div>
+<div class="star" style="left:85%;animation-duration:9s;">⭐</div>
+
+<div class="container">
+
+<h1>⭐ Earn Daily with Animals! 🐾</h1>
+
+<p>
+🐄🐐🐓 Buy animals and earn ⭐ stars every day automatically.<br><br>
+
+<span class="demon">⚔️😈⚔️</span><br>
+Attack demons for extra rewards<br><br>
+
+🎁 Join upcoming events and bonuses<br>
+📋 Complete tasks to earn more<br><br>
+
+<b>The more animals you own, the more stars you earn daily.</b>
+</p>
+
+<!-- Elephant generator -->
+<div class="elephant">🐘</div>
+<div>Elephant generating stars...</div>
+
+<div class="balanceBox">
+⭐ Stars: <span id="stars">0</span>
+</div>
+
+<button onclick="startNow()">🚀 Start Now</button>
+
+</div>
+
+<script>
+
+/* fake star generator */
+let stars = 0;
+
+setInterval(()=>{
+    stars += 100;
+    document.getElementById("stars").innerText = stars.toLocaleString();
+},1000);
+
+function startNow(){
+    window.location.href="https://animal-star-farm.lovable.app";
+}
+
+</script>
+
+</body>
+  </html>
